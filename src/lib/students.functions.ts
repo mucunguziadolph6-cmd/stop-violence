@@ -135,7 +135,7 @@ export const adminAddStudentCode = createServerFn({ method: 'POST' })
   .handler(async ({ data, context }) => {
     await requireOwner(context.supabase);
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-    const { error } = await supabaseAdmin.from('student_codes').insert({
+    const { error } = await (supabaseAdmin as unknown as SupabaseClient).from('student_codes').insert({
       school_id: data.schoolId,
       student_code: data.studentCode,
       full_name: data.fullName,
@@ -175,7 +175,7 @@ export const adminImportStudentCodes = createServerFn({ method: 'POST' })
       seen.add(key);
       const school = schools.find((s) => normalizeName(s.name) === normalizeName(row.school_name));
       if (!school) { result.errors.push({ row: i + 1, reason: 'School not found' }); continue; }
-      const { error } = await supabaseAdmin.from('student_codes').insert({
+      const { error } = await (supabaseAdmin as unknown as SupabaseClient).from('student_codes').insert({
         school_id: school.id,
         student_code: row.student_code,
         full_name: row.full_name,
@@ -201,7 +201,7 @@ export const adminListStudentCodes = createServerFn({ method: 'GET' })
   .handler(async ({ data, context }): Promise<StudentCodeRow[]> => {
     await requireOwner(context.supabase);
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-    let query = supabaseAdmin
+    let query = (supabaseAdmin as unknown as SupabaseClient)
       .from('student_codes')
       .select('id, student_code, full_name, used, created_at, schools(name)')
       .order('created_at', { ascending: false })
