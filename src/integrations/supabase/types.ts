@@ -20,6 +20,7 @@ export type Database = {
           name: string
           province_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -45,6 +46,7 @@ export type Database = {
           display_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           display_name?: string
           id: string
@@ -60,6 +62,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -79,6 +82,7 @@ export type Database = {
           sender_id: string
           staff_title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -117,6 +121,7 @@ export type Database = {
           school_id: string | null
           summary: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -149,6 +154,42 @@ export type Database = {
           },
         ]
       }
+      school_code_submissions: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          result: string
+          school_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          id?: string
+          result: string
+          school_id: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          result?: string
+          school_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_code_submissions_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       school_memberships: {
         Row: {
           created_at: string
@@ -158,6 +199,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           member_role: string
@@ -193,6 +235,7 @@ export type Database = {
           recipient_id: string
           report_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -223,22 +266,32 @@ export type Database = {
         Row: {
           active: boolean
           created_at: string
+          district: string | null
           id: string
           name: string
+          school_code: string | null
+          sector: string | null
           sector_id: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
+          district?: string | null
           id?: string
           name: string
+          school_code?: string | null
+          sector?: string | null
           sector_id?: string | null
         }
         Update: {
           active?: boolean
           created_at?: string
+          district?: string | null
           id?: string
           name?: string
+          school_code?: string | null
+          sector?: string | null
           sector_id?: string | null
         }
         Relationships: [
@@ -257,6 +310,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           district_id: string
           id?: string
@@ -281,6 +335,7 @@ export type Database = {
         Row: {
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           user_id: string
         }
@@ -289,47 +344,13 @@ export type Database = {
         }
         Relationships: []
       }
-      student_codes: {
-        Row: {
-          created_at: string
-          full_name: string
-          id: string
-          school_id: string
-          student_code: string
-          used: boolean
-        }
-        Insert: {
-          created_at?: string
-          full_name: string
-          id?: string
-          school_id: string
-          student_code: string
-          used?: boolean
-        }
-        Update: {
-          created_at?: string
-          full_name?: string
-          id?: string
-          school_id?: string
-          student_code?: string
-          used?: boolean
-        }
-        Relationships: [
-          {
-            foreignKeyName: "student_codes_school_id_fkey"
-            columns: ["school_id"]
-            isOneToOne: false
-            referencedRelation: "schools"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       user_roles: {
         Row: {
           id: string
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -348,6 +369,13 @@ export type Database = {
     }
     Functions: {
       create_school: { Args: { _name: string }; Returns: string }
+      get_school_by_code: {
+        Args: { p_code: string }
+        Returns: {
+          id: string
+          name: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -356,9 +384,9 @@ export type Database = {
         Returns: boolean
       }
       is_school_staff: { Args: { _school_id: string }; Returns: boolean }
-      is_site_owner: { Args: never; Returns: boolean }
+      is_site_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       list_pending_staff: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           display_name: string
@@ -396,6 +424,15 @@ export type Database = {
       review_school_membership: {
         Args: { _approve: boolean; _user_id: string }
         Returns: undefined
+      }
+      submit_school_code: {
+        Args: { _code: string; _school_id: string }
+        Returns: string
+      }
+      validate_school_code: { Args: { input: string }; Returns: string }
+      verify_school_code: {
+        Args: { p_code: string; p_school_id: string }
+        Returns: boolean
       }
     }
     Enums: {
