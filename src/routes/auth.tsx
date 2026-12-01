@@ -98,7 +98,7 @@ function AuthPage() {
     setSchoolsLoading(true);
     console.log('[auth] School lookup value:', { district: districtName, districtId: district, sectorId: sector });
 
-    void supabase
+    void Promise.resolve(supabase
       .from('schools')
       .select('id,name')
       .ilike('district', districtName)
@@ -119,7 +119,7 @@ function AuthPage() {
         }
         setSchoolsLoaded(true);
         setSchoolsLoading(false);
-      })
+      }))
       .catch((error: unknown) => {
         console.error('[auth] Unexpected schools query failure:', error);
         if (cancelled) return;

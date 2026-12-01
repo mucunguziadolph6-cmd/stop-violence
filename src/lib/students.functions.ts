@@ -209,7 +209,8 @@ export const adminListStudentCodes = createServerFn({ method: 'GET' })
     if (data.schoolId) query = query.eq('school_id', data.schoolId);
     const { data: rows, error } = await query;
     if (error) throw new Error('Could not load student codes');
-    return (rows ?? []).map((r) => {
+    type Raw = { id: string; student_code: string; full_name: string; used: boolean; created_at: string; schools: unknown };
+    return ((rows ?? []) as unknown as Raw[]).map((r) => {
       const school = r.schools as unknown as { name: string } | null;
       return {
         id: r.id,
