@@ -45,7 +45,7 @@ function AuthPage() {
   const [district, setDistrict] = useState('');
   const [sector, setSector] = useState('');
   const [school, setSchool] = useState('');
-  const [studentCode, setStudentCode] = useState('');
+  const [schoolCode, setSchoolCode] = useState('');
   const { user } = useResident();
   const navigate = useNavigate();
   const registerStudentFn = useServerFn(registerStudent);
@@ -141,8 +141,8 @@ function AuthPage() {
         setMessage('If an account exists, check your email for a reset link.');
       } else if (mode === 'signup' && role === 'student') {
         if (!province || !district || !sector || !school) { setMessage('Choose your province, district, sector and school.'); return; }
-        if (!studentCode.trim()) { setMessage('Enter your student code.'); return; }
-        await registerStudentFn({ data: { email: email.trim(), password, fullName: name.trim(), studentCode: studentCode.trim(), schoolId: school, sectorId: sector } });
+        if (!schoolCode.trim()) { setMessage('Enter your school code.'); return; }
+        await registerStudentFn({ data: { email: email.trim(), password, fullName: name.trim(), schoolCode: schoolCode.trim(), schoolId: school, sectorId: sector } });
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) setMessage('Account created — please sign in.');
         else await navigate({ to: '/', replace: true });
@@ -215,7 +215,7 @@ function AuthPage() {
           </div>
         </div>}
         {mode === 'signup' && <div><label htmlFor="resident-name" className="mb-1 block text-sm font-medium">{studentSignup ? 'Full name (as registered at school)' : 'Your name'}</label><input id="resident-name" autoComplete="name" required maxLength={100} className={field} value={name} onChange={(e) => setName(e.target.value)} /></div>}
-        {studentSignup && <div><label htmlFor="student-code" className="mb-1 block text-sm font-medium">Student code</label><input id="student-code" required maxLength={50} className={field} placeholder="e.g. 200285" value={studentCode} onChange={(e) => setStudentCode(e.target.value)} /><p className="mt-1 text-xs text-muted-foreground">Your school gives you this code. It can be used only once.</p></div>}
+        {studentSignup && <div><label htmlFor="school-code" className="mb-1 block text-sm font-medium">School code</label><input id="school-code" required maxLength={50} className={field} placeholder="e.g. 530702" value={schoolCode} onChange={(e) => setSchoolCode(e.target.value)} /><p className="mt-1 text-xs text-muted-foreground">Ask your school for its code.</p></div>}
         <div><label htmlFor="email" className="mb-1 block text-sm font-medium">Email</label><input id="email" type="email" required autoComplete="email" className={field} value={email} onChange={(e) => setEmail(e.target.value)} /></div>
         {mode !== 'forgot' && <div><label htmlFor="password" className="mb-1 block text-sm font-medium">Password</label><input id="password" type="password" required minLength={8} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} className={field} value={password} onChange={(e) => setPassword(e.target.value)} /></div>}
         {message && <p role="status" className="break-words text-sm">{message}</p>}

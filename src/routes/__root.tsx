@@ -111,6 +111,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           image: "https://stopviolence.lovable.app/stopviolencelogo.png",
         }),
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Stop Violence",
+          url: "https://stopviolence.lovable.app/",
+          logo: "https://stopviolence.lovable.app/stopviolencelogo.png",
+          image: "https://stopviolence.lovable.app/stopviolencelogo.png",
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,

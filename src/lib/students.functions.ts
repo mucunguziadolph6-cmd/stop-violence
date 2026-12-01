@@ -5,62 +5,40 @@ import type { Database } from '@/integrations/supabase/types';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { normalizeName } from './student-verification';
 
-const VERIFY_ERROR = "We couldn't verify your student details. Please check them or contact your school.";
+const VERIFY_ERROR = "We couldn't verify your school code. Please check it or contact your school.";
 
 const registerSchema = z.object({
   email: z.string().trim().email().max(255),
   password: z.string().min(8).max(100),
   fullName: z.string().trim().min(2).max(100),
-  studentCode: z.string().trim().min(1).max(50),
+  schoolCode: z.string().trim().min(1).max(50),
   schoolId: z.string().uuid(),
   sectorId: z.string().uuid(),
 });
 
-// Public endpoint: creates a student account only when a valid, unused
-// student code matches the school and full name. Never reveals which part failed.
+// Public endpoint: creates a student account only when the school code matches
+// the chosen school. Never reveals which part failed.
 export const registerStudent = createServerFn({ method: 'POST' })
   .inputValidator((data: unknown) => registerSchema.parse(data))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-
-    // (a) The school must exist, be active, and belong to the selected sector.
     const { data: school } = await supabaseAdmin
       .from('schools')
-      .select('id, sector_id, active')
+      .select('id, sector_id, active, school_code')
       .eq('id', data.schoolId)
       .maybeSingle();
-    if (!school || !school.active || school.sector_id !== data.sectorId) {
+    if (!school || !school.active || !school.school_code
+      || school.school_code.trim().toLowerCase() !== data.schoolCode.toLowerCase()) {
       throw new Error(VERIFY_ERROR);
     }
-
-    // (b)(c)(d) Atomically consume a matching, unused code (name compared
-    // ignoring case and extra spaces). The UNIQUE(school_id, student_code)
-    // constraint plus the used=false filter make this race-safe.
-    const { data: codeRow } = await supabaseAdmin
-      .from('student_codes')
-      .update({ used: true })
-      .eq('school_id', data.schoolId)
-      .eq('student_code', data.studentCode)
-      .eq('used', false)
-      .ilike('full_name', normalizeName(data.fullName).replace(/ /g, '%'))
-      .select('id, full_name')
-      .maybeSingle();
-
-    // ilike with % wildcards is a pre-filter; confirm the normalized match exactly.
-    const matched = codeRow && normalizeName(codeRow.full_name) === normalizeName(data.fullName) ? codeRow : null;
-    if (codeRow && !matched) {
-      await supabaseAdmin.from('student_codes').update({ used: false }).eq('id', codeRow.id);
-    }
-    if (!matched) throw new Error(VERIFY_ERROR);
 
     const { data: created, error: createError } = await supabaseAdmin.auth.admin.createUser({
       email: data.email,
       password: data.password,
       email_confirm: true,
-      user_metadata: { display_name: matched.full_name, school_role: 'student' },
+      user_metadata: { display_name: data.fullName, school_role: 'student' },
     });
     if (createError || !created.user) {
-      await supabaseAdmin.from('student_codes').update({ used: false }).eq('id', matched.id);
       if (createError && /already|registered|exists/i.test(createError.message)) {
         throw new Error('You already have an account — sign in instead.');
       }
@@ -74,9 +52,7 @@ export const registerStudent = createServerFn({ method: 'POST' })
       status: 'approved',
     });
     if (memberError) {
-      // Roll back the account and the code so the student can try again.
       await supabaseAdmin.auth.admin.deleteUser(created.user.id);
-      await supabaseAdmin.from('student_codes').update({ used: false }).eq('id', matched.id);
       throw new Error('Could not create the account. Please try again.');
     }
     return { ok: true };
