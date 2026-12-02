@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { STAFF_TITLE_LABELS } from '@/components/school-panel';
+import { STAFF_TITLES, STAFF_TITLE_LABELS } from '@/components/school-panel';
 
 type Recipient = { user_id: string; staff_title: string };
 
@@ -37,21 +37,20 @@ export function ReportRecipientSelect({ userId, value, onChange }: {
   if (status === 'loading') return <p className="text-sm text-muted-foreground">Loading school administrators…</p>;
   if (!student) return null;
 
+  const availableTitles = STAFF_TITLES.filter((title) => recipients.some((recipient) => recipient.staff_title === title));
+
   return <div className="space-y-2">
     <label htmlFor="report-recipient" className="block text-sm font-medium">Send to administrator</label>
-    <Select value={value ?? 'all'} onValueChange={(id) => onChange(id === 'all' ? null : id)}>
+    <Select value={value ?? 'all'} onValueChange={(title) => onChange(title === 'all' ? null : title)}>
       <SelectTrigger id="report-recipient" className="bg-card"><SelectValue /></SelectTrigger>
       <SelectContent>
         <SelectItem value="all">All school administrators</SelectItem>
-        {recipients.map((recipient, index) => {
-          const duplicates = recipients.filter((r) => r.staff_title === recipient.staff_title);
-          const number = recipients.slice(0, index + 1).filter((r) => r.staff_title === recipient.staff_title).length;
-          return <SelectItem key={recipient.user_id} value={recipient.user_id}>
-            {STAFF_TITLE_LABELS[recipient.staff_title] ?? recipient.staff_title}{duplicates.length > 1 ? ` · Administrator ${number}` : ''}
-          </SelectItem>;
-        })}
+        {availableTitles.map((title) => <SelectItem key={title} value={title}>
+          {STAFF_TITLE_LABELS[title] ?? title}
+        </SelectItem>)}
       </SelectContent>
     </Select>
     {!recipients.length && <p className="text-xs text-muted-foreground">Your school has no approved administrators yet. You can still save your report.</p>}
+    {!!value && <p className="text-xs text-muted-foreground">All approved {STAFF_TITLE_LABELS[value] ?? value} at your school will be notified.</p>}
   </div>;
 }
