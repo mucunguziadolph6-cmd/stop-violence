@@ -85,11 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Report a problem with a description, location and photo — privately and securely." },
       { name: "author", content: "Stop Violence" },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://stopviolence.lovable.app/stopviolencelogo.png" },
-      { property: "og:image:width", content: "512" },
-      { property: "og:image:height", content: "512" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:image", content: "https://stopviolence.lovable.app/stopviolencelogo.png" },
     ],
     links: [
       {

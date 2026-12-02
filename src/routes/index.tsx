@@ -14,6 +14,7 @@ import { useResident } from "@/components/resident-session";
 import { CommunityFeed } from "@/components/community-feed";
 import { RibEmergency } from "@/components/rib-emergency";
 import { SchoolPanel } from "@/components/school-panel";
+import { ReportRecipientSelect } from "@/components/report-recipient-select";
 import bgAsset from "@/assets/stop-violence-choose-peace.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -26,6 +27,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Report a problem with a description, location and photo — privately and securely." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: "https://stopviolence.lovable.app/stopviolencelogo.png" },
+      { name: "twitter:image", content: "https://stopviolence.lovable.app/stopviolencelogo.png" },
     ],
   }),
   component: Index,
@@ -53,6 +56,7 @@ function Index() {
   const [summary, setSummary] = useState("");
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [recipientStaffId, setRecipientStaffId] = useState<string | null>(null);
   const suggest = useServerFn(suggestReport);
   const submitOnline = useServerFn(submitReport);
   const fetchMine = useServerFn(listMyReports);
@@ -179,7 +183,7 @@ function Index() {
     try {
       if (user) {
         const photoPath = await uploadPhoto();
-        await submitOnline({ data: { description: res.data.description, location: res.data.location, category, summary: summary.trim(), ...(photoPath ? { photoPath } : {}) } });
+        await submitOnline({ data: { description: res.data.description, location: res.data.location, category, summary: summary.trim(), recipientStaffId, ...(photoPath ? { photoPath } : {}) } });
         await refreshOnline();
         toast.success("Report saved to your account");
       } else {
@@ -217,6 +221,7 @@ function Index() {
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-background/85" />
       <main className="relative mx-auto max-w-xl px-4 py-10">
       <header className="text-center">
+        <img src="/stopviolencelogo.png" alt="Stop Violence — Choose Peace logo" width={112} height={112} className="mx-auto mb-4 h-28 w-28 rounded-lg object-contain" />
         <p className="text-4xl font-black uppercase tracking-tight text-destructive drop-shadow-sm sm:text-5xl">Stop Violence</p>
         <p className="mt-1 text-lg font-bold uppercase tracking-widest text-foreground">Choose Peace</p>
       </header>
@@ -273,6 +278,7 @@ function Index() {
             <input id="sum" maxLength={300} className={field} value={summary} onChange={(e) => setSummary(e.target.value)} />
           </div>
         </div>
+        {user && <ReportRecipientSelect key={user.id} userId={user.id} value={recipientStaffId} onChange={setRecipientStaffId} />}
         <Button type="submit" className="w-full" disabled={saving}>{saving ? "Saving…" : "Submit report"}</Button>
       </form>
 

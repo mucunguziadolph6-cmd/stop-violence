@@ -118,6 +118,7 @@ export type Database = {
           location: string
           owner_id: string
           photo_path: string | null
+          recipient_staff_id: string | null
           school_id: string | null
           summary: string
         }
@@ -130,6 +131,7 @@ export type Database = {
           location?: string
           owner_id?: string
           photo_path?: string | null
+          recipient_staff_id?: string | null
           school_id?: string | null
           summary?: string
         }
@@ -141,6 +143,7 @@ export type Database = {
           location?: string
           owner_id?: string
           photo_path?: string | null
+          recipient_staff_id?: string | null
           school_id?: string | null
           summary?: string
         }
@@ -404,6 +407,13 @@ export type Database = {
           id: string
           location: string
           summary: string
+        }[]
+      }
+      list_school_report_recipients: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          staff_title: string
+          user_id: string
         }[]
       }
       list_shared_reports: {

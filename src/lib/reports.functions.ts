@@ -4,6 +4,7 @@ import { z } from 'zod';
 import type { Database } from '@/integrations/supabase/types';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { sharedReport } from './report-privacy';
+import { submitReportSchema } from './report-submission';
 
 export const listSharedReports = createServerFn({ method: 'GET' })
   .inputValidator((data: { page: number }) => ({ page: Math.max(0, Math.floor(data.page || 0)) }))
@@ -25,14 +26,6 @@ export const listSharedReports = createServerFn({ method: 'GET' })
     return (result.data || []).map(sharedReport);
   });
 
-const submitSchema = z.object({
-  description: z.string().trim().min(10).max(2000),
-  location: z.string().trim().max(200).default(''),
-  category: z.string().trim().max(100).default(''),
-  summary: z.string().trim().max(300).default(''),
-  photoPath: z.string().trim().max(500).optional(),
-});
-
 export type MyReport = {
   id: string;
   description: string;
@@ -45,7 +38,7 @@ export type MyReport = {
 
 export const submitReport = createServerFn({ method: 'POST' })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: unknown) => submitSchema.parse(data))
+  .inputValidator((data: unknown) => submitReportSchema.parse(data))
   .handler(async ({ data, context }) => {
     // Photos must live in the caller's own storage folder.
     if (data.photoPath && !data.photoPath.startsWith(`${context.userId}/`)) {
@@ -60,6 +53,7 @@ export const submitReport = createServerFn({ method: 'POST' })
         summary: data.summary,
         photo_path: data.photoPath ?? null,
         owner_id: context.userId,
+        recipient_staff_id: data.recipientStaffId,
       })
       .select('id')
       .single();
