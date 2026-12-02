@@ -1,7 +1,7 @@
 # Roadmap
-- [ ] Show the Stop Violence logo on the report page
-- [ ] Let students choose an approved administrator at their school and route the notification accordingly
-- [ ] Verify administrator selection and report delivery
+- [x] Show the Stop Violence logo on the report page
+- [x] Let students choose an approved administrator at their school and route the notification accordingly
+- [x] Verify administrator selection and report delivery
 - [x] Replace browser tab icon and page metadata branding with the site's own artwork
 - [x] Add Student / School Staff selection, school-scoped notifications and private feedback
 - [x] Add RIB emergency call and official website access on the report form
