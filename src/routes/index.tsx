@@ -27,8 +27,6 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Report a problem with a description, location and photo — privately and securely." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { property: "og:image", content: "https://stopviolence.lovable.app/stopviolencelogo.png" },
-      { name: "twitter:image", content: "https://stopviolence.lovable.app/stopviolencelogo.png" },
     ],
   }),
   component: Index,
@@ -221,7 +219,6 @@ function Index() {
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-background/85" />
       <main className="relative mx-auto max-w-xl px-4 py-10">
       <header className="text-center">
-        <img src="/stopviolencelogo.png" alt="Stop Violence — Choose Peace logo" width={112} height={112} className="mx-auto mb-4 h-28 w-28 rounded-lg object-contain" />
         <p className="text-4xl font-black uppercase tracking-tight text-destructive drop-shadow-sm sm:text-5xl">Stop Violence</p>
         <p className="mt-1 text-lg font-bold uppercase tracking-widest text-foreground">Choose Peace</p>
       </header>
