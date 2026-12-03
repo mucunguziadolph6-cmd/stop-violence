@@ -119,6 +119,7 @@ export type Database = {
           owner_id: string
           photo_path: string | null
           recipient_staff_id: string | null
+          recipient_staff_title: string | null
           school_id: string | null
           send_to_role: Database["public"]["Enums"]["admin_role"] | null
           summary: string
@@ -133,6 +134,7 @@ export type Database = {
           owner_id?: string
           photo_path?: string | null
           recipient_staff_id?: string | null
+          recipient_staff_title?: string | null
           school_id?: string | null
           send_to_role?: Database["public"]["Enums"]["admin_role"] | null
           summary?: string
@@ -146,6 +148,7 @@ export type Database = {
           owner_id?: string
           photo_path?: string | null
           recipient_staff_id?: string | null
+          recipient_staff_title?: string | null
           school_id?: string | null
           send_to_role?: Database["public"]["Enums"]["admin_role"] | null
           summary?: string

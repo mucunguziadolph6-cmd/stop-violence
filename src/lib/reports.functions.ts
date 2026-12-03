@@ -54,6 +54,7 @@ export const submitReport = createServerFn({ method: 'POST' })
         photo_path: data.photoPath ?? null,
         owner_id: context.userId,
         recipient_staff_id: data.recipientStaffId,
+        recipient_staff_title: data.recipientStaffTitle,
       })
       .select('id')
       .single();

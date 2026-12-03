@@ -181,7 +181,7 @@ function Index() {
     try {
       if (user) {
         const photoPath = await uploadPhoto();
-        await submitOnline({ data: { description: res.data.description, location: res.data.location, category, summary: summary.trim(), recipientStaffId, ...(photoPath ? { photoPath } : {}) } });
+        await submitOnline({ data: { description: res.data.description, location: res.data.location, category, summary: summary.trim(), recipientStaffTitle: recipientStaffId as "DOS" | "HT" | "Discipline Master" | null, ...(photoPath ? { photoPath } : {}) } });
         await refreshOnline();
         toast.success("Report saved to your account");
       } else {

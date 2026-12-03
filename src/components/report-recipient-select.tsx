@@ -37,7 +37,7 @@ export function ReportRecipientSelect({ userId, value, onChange }: {
   if (status === 'loading') return <p className="text-sm text-muted-foreground">Loading school administrators…</p>;
   if (!student) return null;
 
-  const availableTitles = STAFF_TITLES.filter((title) => recipients.some((recipient) => recipient.staff_title === title));
+  const availableTitles = STAFF_TITLES;
 
   return <div className="space-y-2">
     <label htmlFor="report-recipient" className="block text-sm font-medium">Send to administrator</label>
@@ -51,6 +51,6 @@ export function ReportRecipientSelect({ userId, value, onChange }: {
       </SelectContent>
     </Select>
     {!recipients.length && <p className="text-xs text-muted-foreground">Your school has no approved administrators yet. You can still save your report.</p>}
-    {!!value && <p className="text-xs text-muted-foreground">All approved {STAFF_TITLE_LABELS[value] ?? value} at your school will be notified.</p>}
+    {!!value && <p className="text-xs text-muted-foreground">{recipients.some((r) => r.staff_title === value) ? `All approved ${STAFF_TITLE_LABELS[value] ?? value} at your school will be notified.` : `No approved ${STAFF_TITLE_LABELS[value] ?? value} yet — your report is saved and they will see it once approved.`}</p>}
   </div>;
 }
