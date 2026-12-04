@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SITE_CONTACT } from "@/lib/site-contact";
+import { SiteBrand } from "@/components/site-brand";
 import bgAsset from "@/assets/stop-violence-choose-peace.png.asset.json";
 
 export const Route = createFileRoute("/about")({
@@ -37,7 +38,8 @@ function About() {
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-background/85" />
       <main className="relative mx-auto max-w-xl px-4 py-10">
         <header className="text-center">
-          <p className="text-3xl font-black uppercase tracking-tight text-destructive sm:text-4xl">Stop Violence</p>
+          <SiteBrand />
+          <p className="mt-3 text-3xl font-black uppercase tracking-tight text-destructive sm:text-4xl">Stop Violence</p>
           <p className="mt-1 text-sm font-bold uppercase tracking-widest text-foreground">Choose Peace</p>
         </header>
         <div className="mt-6 rounded-xl border bg-card p-6 shadow-sm">

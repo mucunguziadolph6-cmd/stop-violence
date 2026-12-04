@@ -15,5 +15,8 @@ Allow: /
 Allow: /favicon.png
 Allow: /favicon-192.png
 Allow: /apple-touch-icon.png
+Allow: /stop-violence-logo.png
+Allow: /icon-192.png
+Allow: /icon-512.png
 
 Sitemap: https://stopviolence.lovable.app/sitemap.xml

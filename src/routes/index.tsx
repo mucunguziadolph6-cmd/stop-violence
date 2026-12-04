@@ -15,6 +15,7 @@ import { CommunityFeed } from "@/components/community-feed";
 import { RibEmergency } from "@/components/rib-emergency";
 import { SchoolPanel } from "@/components/school-panel";
 import { ReportRecipientSelect } from "@/components/report-recipient-select";
+import { SiteBrand } from "@/components/site-brand";
 import bgAsset from "@/assets/stop-violence-choose-peace.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -219,7 +220,8 @@ function Index() {
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-background/85" />
       <main className="relative mx-auto max-w-xl px-4 py-10">
       <header className="text-center">
-        <p className="text-4xl font-black uppercase tracking-tight text-destructive drop-shadow-sm sm:text-5xl">Stop Violence</p>
+        <SiteBrand />
+        <p className="mt-3 text-4xl font-black uppercase tracking-tight text-destructive drop-shadow-sm sm:text-5xl">Stop Violence</p>
         <p className="mt-1 text-lg font-bold uppercase tracking-widest text-foreground">Choose Peace</p>
       </header>
       <div className="mt-4 flex items-center justify-between gap-2">
