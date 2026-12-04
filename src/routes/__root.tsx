@@ -105,6 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "Stop Violence",
+          alternateName: "Stop Violence App",
           url: "https://stopviolence.lovable.app/",
           image: "https://stopviolence.lovable.app/stop-violence-logo.png",
         }),
